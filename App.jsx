@@ -22,6 +22,7 @@ import {
   NotebookTabs,
 } from "lucide-react";
 import "./style.css";
+const online = typeof PUBLIC_DEMO !== "undefined" && PUBLIC_DEMO;
 
 const nice = (d, time = false) =>
   new Intl.DateTimeFormat("en-IN", {
@@ -30,6 +31,7 @@ const nice = (d, time = false) =>
     ...(time ? { hour: "numeric", minute: "2-digit" } : { timeZone: "UTC" }),
   }).format(new Date(d));
 async function request(path, token, method = "GET", body) {
+  if (online) return (await import("./demo.js")).simulate(path,token,method,body);
   const r = await fetch("/api/" + path, {
     method,
     headers: {
@@ -280,6 +282,7 @@ function App() {
             </small>
           </div>
           <div className="tools">
+            {online && <button onClick={() => { if (window.confirm("Reset this tab to sample data?")) window.location.reload(); }}>Reset</button>}
             <button
               aria-label="Refresh"
               disabled={busy}
@@ -305,6 +308,7 @@ function App() {
             <i>{student ? "AR" : admin ? <ShieldCheck /> : <UsersRound />}</i>
           </div>
         </header>
+        {online && <div className="demoNote">Interactive demo · Sample data stays in this tab until reload. <a href="https://github.com/gourvipardhi/PlaceTrack" target="_blank" rel="noopener noreferrer">View source ↗</a></div>}
         <div className="content">
           <section className="title">
             <div>

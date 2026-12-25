@@ -9,7 +9,8 @@
   "scripts": {
     "start": "npm run build && node server.js",
     "build": "esbuild App.jsx --bundle --minify --outdir=public --entry-names=app",
-    "test": "node --test api.test.js"
+    "test": "node --test api.test.js",
+    "demo": "node build-demo.js"
   },
   "dependencies": {
     "esbuild": "^0.25.12",

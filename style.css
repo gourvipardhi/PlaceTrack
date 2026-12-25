@@ -615,3 +615,6 @@ form input {
     min-width: 120px;
   }
 }
+.demoNote {padding: 10px 3.5%; background: #e7eeff; font-size: 13px; color: #223969;}
+.demoNote a {color: #253eaa; font-weight: 600; margin-left: 8px;}
+@media(max-width:440px){.tools{gap:4px}.tools button{padding:8px}.tools i{display:none}}
